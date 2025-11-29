@@ -9,7 +9,7 @@ function AnalysisDashboard() {
   const { analysisId } = Route.useParams()
 
   return (
-    <div className="flex flex-col gap-8 w-full max-w-7xl">
+    <div className="flex flex-col gap-6 w-full">
       {/* Action Section */}
       <section className="flex flex-col gap-4">
         <AnalysesOverview analysisId={analysisId} />

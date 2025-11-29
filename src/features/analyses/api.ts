@@ -9,7 +9,7 @@ export const getAnalyses = async (): Promise<Array<Analysis>> => {
   }
 
   const json = await response.json()
-  return json.data
+  return json.data ?? []
 }
 
 export const getAnalysis = async (id: number): Promise<Analysis> => {

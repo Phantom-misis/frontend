@@ -2,10 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ReviewsList } from "@/widgets/reviews/list"
 
 export const Route = createFileRoute("/analyses/$analysisId/reviews")({
-  component: RouteComponent,
-  parseParams: (params) => ({
-    analysisId: Number(params.analysisId)
-  })
+  component: RouteComponent
 })
 
 function RouteComponent() {

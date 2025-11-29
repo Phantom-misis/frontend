@@ -20,7 +20,7 @@ function Root() {
   return (
     <HeroUIProvider>
       <LayoutHeader />
-      <div className="relative mt-8 flex w-full justify-center">
+      <div className="relative mt-6 flex w-full justify-center pb-6">
         <Outlet />
       </div>
       <TanStackDevtools
