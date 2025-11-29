@@ -5,8 +5,13 @@ import {
   useLocation,
   useNavigate
 } from "@tanstack/react-router"
-import { Tab, Tabs } from "@heroui/react"
-import { ChartNetwork, House, MessageSquareText } from "lucide-react"
+import { Divider, Tab, Tabs } from "@heroui/react"
+import {
+  ChartNetwork,
+  ChevronsLeft,
+  House,
+  MessageSquareText
+} from "lucide-react"
 
 export const Route = createFileRoute("/analyses/$analysisId")({
   parseParams: (params) => ({
@@ -90,7 +95,7 @@ function AnalysisLayout() {
         </Tabs>
       </div>
 
-      <div className="hidden md:flex flex-col w-64 shrink-0 gap-6">
+      <div className="hidden md:flex flex-col w-64 shrink-0 gap-4">
         <div className="flex flex-col gap-1">
           {menuItems.map((item) => (
             <Link
@@ -116,6 +121,24 @@ function AnalysisLayout() {
               )}
             </Link>
           ))}
+        </div>
+
+        <div className="mx-4">
+          <Divider />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Link
+            to="/"
+            className="group flex items-center gap-3 px-4 py-3 rounded-full transition-colors hover:bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            <div className="p-2 rounded-full bg-default-100 text-default-500 group-hover:text-foreground">
+              <ChevronsLeft size={20} strokeWidth={2} />
+            </div>
+            <span className="font-medium text-default-500 group-hover:text-foreground">
+              К списку
+            </span>
+          </Link>
         </div>
       </div>
 

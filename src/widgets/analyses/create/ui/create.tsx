@@ -57,6 +57,7 @@ export default function Create() {
         <Button
           isIconOnly={isMobile}
           color="primary"
+          variant="light"
           startContent={!isMobile && <Upload className="w-5 h-5" />}
         >
           {isMobile ? <Upload className="w-5 h-5" /> : "Загрузить файл"}
