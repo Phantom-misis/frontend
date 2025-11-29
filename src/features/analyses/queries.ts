@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { getAnalyses, getAnalysis, createAnalysis, deleteAnalysis } from "./api"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { createAnalysis, deleteAnalysis, getAnalyses, getAnalysis } from "./api"
 
 export const analysesKeys = {
   all: ["analyses"] as const,

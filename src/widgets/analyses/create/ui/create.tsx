@@ -1,10 +1,10 @@
-import { useCreateAnalysis } from "@/features/analyses"
-import { cn } from "@/shared/lib/utils/tailwind"
 import { Button, Popover, PopoverContent, PopoverTrigger } from "@heroui/react"
 import { FileUp, Loader, Upload, X } from "lucide-react"
 import { useCallback, useState } from "react"
 import { useDropzone } from "react-dropzone"
 import { useMediaQuery } from "usehooks-ts"
+import { cn } from "@/shared/lib/utils/tailwind"
+import { useCreateAnalysis } from "@/features/analyses"
 
 export default function Create() {
   const isMobile = useMediaQuery("(max-width: 768px)")
@@ -17,7 +17,7 @@ export default function Create() {
   } = useCreateAnalysis()
 
   const onDrop = useCallback(
-    (acceptedFiles: File[]) => {
+    (acceptedFiles: Array<File>) => {
       if (acceptedFiles.length > 0) {
         createAnalysis(acceptedFiles[0], {
           onSuccess: () => {

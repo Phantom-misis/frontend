@@ -1,15 +1,15 @@
 import {
   Button,
+  Link as HeroLink,
   Navbar,
   NavbarBrand,
   NavbarContent,
-  NavbarItem,
-  Link as HeroLink
+  NavbarItem
 } from "@heroui/react"
 import { Link } from "@tanstack/react-router"
+import { Home } from "lucide-react"
 import GitHub from "./github"
 import { settings } from "@/shared/config/env"
-import { Home } from "lucide-react"
 
 export default function Header() {
   return (

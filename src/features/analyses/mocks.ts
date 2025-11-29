@@ -1,7 +1,7 @@
 import { Status } from "./types"
 import type { Analysis } from "./types"
 
-export const mockAnalyses: Analysis[] = [
+export const mockAnalyses: Array<Analysis> = [
   {
     id: 1,
     status: Status.Done,
@@ -12,8 +12,8 @@ export const mockAnalyses: Analysis[] = [
       total: 150,
       positive: 80,
       negative: 40,
-      neutral: 30,
-    },
+      neutral: 30
+    }
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ export const mockAnalyses: Analysis[] = [
     filename: "feedback_v2.csv",
     created_at: "2023-10-27T14:30:00Z",
     error: null,
-    stats: null,
+    stats: null
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ export const mockAnalyses: Analysis[] = [
     filename: "corrupted_data.csv",
     created_at: "2023-10-25T09:15:00Z",
     error: "File format not supported",
-    stats: null,
+    stats: null
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const mockAnalyses: Analysis[] = [
       total: 500,
       positive: 350,
       negative: 50,
-      neutral: 100,
-    },
-  },
+      neutral: 100
+    }
+  }
 ]

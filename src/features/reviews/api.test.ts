@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { getReviews, getReview, updateReview } from "./api"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { getReview, getReviews, updateReview } from "./api"
 import { mockReviews } from "./mocks"
 import { Sentiment } from "./types"
 
@@ -20,7 +20,7 @@ describe("Reviews API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockResponse,
+      json: async () => mockResponse
     } as Response)
 
     const analysisId = 1
@@ -37,7 +37,7 @@ describe("Reviews API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockReview,
+      json: async () => mockReview
     } as Response)
 
     const reviewId = mockReview.id
@@ -56,7 +56,7 @@ describe("Reviews API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => updatedReview,
+      json: async () => updatedReview
     } as Response)
 
     const result = await updateReview(reviewId, updateData)
@@ -66,9 +66,9 @@ describe("Reviews API", () => {
       expect.objectContaining({
         method: "PATCH",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify(updateData),
+        body: JSON.stringify(updateData)
       })
     )
     expect(result).toEqual(updatedReview)
@@ -76,7 +76,7 @@ describe("Reviews API", () => {
 
   it("throws error when response is not ok", async () => {
     vi.mocked(global.fetch).mockResolvedValue({
-      ok: false,
+      ok: false
     } as Response)
 
     await expect(getReviews(1)).rejects.toThrow("Network response was not ok")

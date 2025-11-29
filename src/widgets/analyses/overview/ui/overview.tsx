@@ -1,4 +1,3 @@
-import { useAnalysis } from "@/features/analyses"
 import { Card, CardBody, Chip } from "@heroui/react"
 import {
   Angry,
@@ -12,6 +11,7 @@ import Skeleton from "./skeleton"
 import Error from "./error"
 import DeleteAnalysis from "./delete"
 import Export from "./export"
+import { useAnalysis } from "@/features/analyses"
 
 interface OverviewProps {
   analysisId: number
@@ -24,7 +24,7 @@ export default function Overview({ analysisId }: OverviewProps) {
     return <Skeleton />
   }
 
-  if (status === "error" || !analysis) {
+  if (status === "error") {
     return <Error />
   }
 

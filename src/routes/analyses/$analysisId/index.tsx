@@ -1,5 +1,5 @@
-import { AnalysesOverview } from "@/widgets/analyses/overview"
 import { createFileRoute } from "@tanstack/react-router"
+import { AnalysesOverview } from "@/widgets/analyses/overview"
 
 export const Route = createFileRoute("/analyses/$analysisId/")({
   component: AnalysisDashboard

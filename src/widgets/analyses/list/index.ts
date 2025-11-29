@@ -1,1 +1,1 @@
-export { default as AnalysesList } from './ui/list'
+export { default as AnalysesList } from "./ui/list"

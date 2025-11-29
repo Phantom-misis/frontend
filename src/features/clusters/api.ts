@@ -1,7 +1,9 @@
-import { settings } from "@/shared/config/env"
 import type { Cluster } from "./types"
+import { settings } from "@/shared/config/env"
 
-export const getClusters = async (analysisId: number): Promise<Cluster[]> => {
+export const getClusters = async (
+  analysisId: number
+): Promise<Array<Cluster>> => {
   const response = await fetch(
     `${settings.backend.api}/analyses/${analysisId}/clusters`
   )

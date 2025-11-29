@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { getReviews, getReview, updateReview } from "./api"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { deleteReview, getReview, getReviews, updateReview } from "./api"
 import type { ReviewUpdate } from "./types"
 
 export const reviewsKeys = {
@@ -35,6 +35,19 @@ export const useUpdateReview = () => {
       queryClient.invalidateQueries({
         queryKey: reviewsKeys.list(data.analysis_id)
       })
+    }
+  })
+}
+
+export const useDeleteReview = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id }: { id: number; analysisId: number }) =>
+      deleteReview(id),
+    onSuccess: (_, { id, analysisId }) => {
+      queryClient.invalidateQueries({ queryKey: reviewsKeys.list(analysisId) })
+      queryClient.removeQueries({ queryKey: reviewsKeys.detail(id) })
     }
   })
 }

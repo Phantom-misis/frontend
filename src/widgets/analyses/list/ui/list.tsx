@@ -1,8 +1,8 @@
-import { useAnalyses } from "@/features/analyses"
 import { Inbox } from "lucide-react"
 import Skeleton from "./skeleton"
 import Error from "./error"
 import Card from "./card"
+import { useAnalyses } from "@/features/analyses"
 
 export default function List() {
   const { data: analyses, status } = useAnalyses()
@@ -15,7 +15,7 @@ export default function List() {
     return <Error />
   }
 
-  if (!analyses || analyses.length === 0) {
+  if (analyses.length === 0) {
     return (
       <div className="w-full py-20 flex flex-col items-center justify-center gap-4 text-default-400 border border-dashed border-default-200 rounded-large bg-content1/50">
         <div className="p-4 rounded-full bg-default-100">

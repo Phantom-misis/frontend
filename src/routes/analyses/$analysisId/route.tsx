@@ -1,12 +1,12 @@
 import {
-  createFileRoute,
-  Outlet,
   Link,
+  Outlet,
+  createFileRoute,
   useLocation,
   useNavigate
 } from "@tanstack/react-router"
-import { Tabs, Tab } from "@heroui/react"
-import { House, ChartNetwork, MessageSquareText, ChartPie } from "lucide-react"
+import { Tab, Tabs } from "@heroui/react"
+import { ChartNetwork, House, MessageSquareText } from "lucide-react"
 
 export const Route = createFileRoute("/analyses/$analysisId")({
   parseParams: (params) => ({
@@ -21,9 +21,8 @@ function AnalysisLayout() {
   const navigate = useNavigate()
 
   const getTabKey = (path: string) => {
-    if (path.endsWith("/graph")) return "graph"
+    if (path.endsWith("/clusters")) return "clusters"
     if (path.endsWith("/reviews")) return "reviews"
-    if (path.endsWith("/statistics")) return "statistics"
     return "home"
   }
 
@@ -34,18 +33,15 @@ function AnalysisLayout() {
       case "home":
         navigate({ to: "/analyses/$analysisId", params: { analysisId } })
         break
-      case "graph":
-        navigate({ to: "/analyses/$analysisId/graph", params: { analysisId } })
+      case "clusters":
+        navigate({
+          to: "/analyses/$analysisId/clusters",
+          params: { analysisId }
+        })
         break
       case "reviews":
         navigate({
           to: "/analyses/$analysisId/reviews",
-          params: { analysisId }
-        })
-        break
-      case "statistics":
-        navigate({
-          to: "/analyses/$analysisId/statistics",
           params: { analysisId }
         })
         break
@@ -62,10 +58,10 @@ function AnalysisLayout() {
       activeOptions: { exact: true }
     },
     {
-      key: "graph",
-      label: "График",
+      key: "clusters",
+      label: "Кластеры",
       icon: ChartNetwork,
-      to: "/analyses/$analysisId/graph",
+      to: "/analyses/$analysisId/clusters",
       params: { analysisId }
     },
     {
@@ -73,13 +69,6 @@ function AnalysisLayout() {
       label: "Список отзывов",
       icon: MessageSquareText,
       to: "/analyses/$analysisId/reviews",
-      params: { analysisId }
-    },
-    {
-      key: "statistics",
-      label: "Аналитика",
-      icon: ChartPie,
-      to: "/analyses/$analysisId/statistics",
       params: { analysisId }
     }
   ]

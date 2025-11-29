@@ -4,7 +4,7 @@
 const config = {
   semi: false,
   singleQuote: false,
-  trailingComma: 'none',
+  trailingComma: "none"
 }
 
 export default config

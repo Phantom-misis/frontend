@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { getAnalyses, getAnalysis, createAnalysis, deleteAnalysis } from "./api"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { createAnalysis, deleteAnalysis, getAnalyses, getAnalysis } from "./api"
 import { mockAnalyses } from "./mocks"
 
 describe("Analyses API", () => {
@@ -19,7 +19,7 @@ describe("Analyses API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockResponse,
+      json: async () => mockResponse
     } as Response)
 
     const result = await getAnalyses()
@@ -35,7 +35,7 @@ describe("Analyses API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockAnalysis,
+      json: async () => mockAnalysis
     } as Response)
 
     const analysisId = mockAnalysis.id
@@ -53,7 +53,7 @@ describe("Analyses API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockAnalysis,
+      json: async () => mockAnalysis
     } as Response)
 
     const result = await createAnalysis(file)
@@ -62,7 +62,7 @@ describe("Analyses API", () => {
       expect.stringContaining("/analyses"),
       expect.objectContaining({
         method: "POST",
-        body: expect.any(FormData),
+        body: expect.any(FormData)
       })
     )
     expect(result).toEqual(mockAnalysis)
@@ -70,7 +70,7 @@ describe("Analyses API", () => {
 
   it("deleteAnalysis deletes an analysis successfully", async () => {
     vi.mocked(global.fetch).mockResolvedValue({
-      ok: true,
+      ok: true
     } as Response)
 
     const analysisId = 1
@@ -79,14 +79,14 @@ describe("Analyses API", () => {
     expect(global.fetch).toHaveBeenCalledWith(
       expect.stringContaining(`/analyses/${analysisId}`),
       expect.objectContaining({
-        method: "DELETE",
+        method: "DELETE"
       })
     )
   })
 
   it("throws error when response is not ok", async () => {
     vi.mocked(global.fetch).mockResolvedValue({
-      ok: false,
+      ok: false
     } as Response)
 
     await expect(getAnalyses()).rejects.toThrow("Network response was not ok")

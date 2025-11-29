@@ -1,15 +1,15 @@
-import { useDeleteAnalysis } from "@/features/analyses"
 import {
   Button,
   Modal,
-  ModalContent,
-  ModalHeader,
   ModalBody,
+  ModalContent,
   ModalFooter,
+  ModalHeader,
   useDisclosure
 } from "@heroui/react"
 import { Trash2 } from "lucide-react"
 import { useNavigate } from "@tanstack/react-router"
+import { useDeleteAnalysis } from "@/features/analyses"
 
 interface DeleteAnalysisProps {
   analysisId: number

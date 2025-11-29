@@ -1,7 +1,9 @@
-import { settings } from "@/shared/config/env"
 import type { Review, ReviewUpdate } from "./types"
+import { settings } from "@/shared/config/env"
 
-export const getReviews = async (analysisId: number): Promise<Review[]> => {
+export const getReviews = async (
+  analysisId: number
+): Promise<Array<Review>> => {
   const response = await fetch(
     `${settings.backend.api}/analyses/${analysisId}/reviews`
   )
@@ -41,4 +43,14 @@ export const updateReview = async (
   }
 
   return response.json()
+}
+
+export const deleteReview = async (id: number): Promise<void> => {
+  const response = await fetch(`${settings.backend.api}/reviews/${id}`, {
+    method: "DELETE"
+  })
+
+  if (!response.ok) {
+    throw new Error("Network response was not ok")
+  }
 }

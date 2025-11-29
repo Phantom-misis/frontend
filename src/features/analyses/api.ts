@@ -1,7 +1,7 @@
 import type { Analysis } from "./types"
 import { settings } from "@/shared/config/env"
 
-export const getAnalyses = async (): Promise<Analysis[]> => {
+export const getAnalyses = async (): Promise<Array<Analysis>> => {
   const response = await fetch(`${settings.backend.api}/analyses`)
 
   if (!response.ok) {

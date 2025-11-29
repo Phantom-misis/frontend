@@ -1,4 +1,3 @@
-import type { Analysis } from "@/features/analyses"
 import {
   Button,
   Popover,
@@ -15,6 +14,7 @@ import {
   TriangleAlert
 } from "lucide-react"
 import { Link } from "@tanstack/react-router"
+import type { Analysis } from "@/features/analyses"
 import { cn } from "@/shared/lib/utils/tailwind"
 
 interface CardProps {

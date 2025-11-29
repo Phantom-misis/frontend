@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { getClusters, getCluster } from "./api"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { getCluster, getClusters } from "./api"
 import { mockClusters } from "./mocks"
 
 describe("Clusters API", () => {
@@ -19,7 +19,7 @@ describe("Clusters API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockResponse,
+      json: async () => mockResponse
     } as Response)
 
     const analysisId = 1
@@ -36,7 +36,7 @@ describe("Clusters API", () => {
 
     vi.mocked(global.fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockCluster,
+      json: async () => mockCluster
     } as Response)
 
     const clusterId = mockCluster.id
@@ -50,7 +50,7 @@ describe("Clusters API", () => {
 
   it("throws error when response is not ok", async () => {
     vi.mocked(global.fetch).mockResolvedValue({
-      ok: false,
+      ok: false
     } as Response)
 
     await expect(getClusters(1)).rejects.toThrow("Network response was not ok")

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { getClusters, getCluster } from "./api"
+import { getCluster, getClusters } from "./api"
 
 export const clustersKeys = {
   all: ["clusters"] as const,
