@@ -1,3 +1,5 @@
+import { AnalysesCreate } from "@/widgets/analyses/create"
+import { AnalysesList } from "@/widgets/analyses/list"
 import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/")({
@@ -5,5 +7,13 @@ export const Route = createFileRoute("/")({
 })
 
 function App() {
-  return <div />
+  return (
+    <div className="w-full max-w-7xl px-6 flex flex-col gap-6">
+      <div className="flex gap-4 justify-between items-center flex-wrap">
+        <h1 className="text-xl font-bold">Мои файлы</h1>
+        <AnalysesCreate />
+      </div>
+      <AnalysesList />
+    </div>
+  )
 }

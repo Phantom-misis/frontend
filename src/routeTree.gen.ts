@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalysesAnalysisIdIndexRouteImport } from './routes/analyses/$analysisId/index'
+import { Route as AnalysesAnalysisIdStatisticsRouteImport } from './routes/analyses/$analysisId/statistics'
+import { Route as AnalysesAnalysisIdReviewsRouteImport } from './routes/analyses/$analysisId/reviews'
+import { Route as AnalysesAnalysisIdGraphRouteImport } from './routes/analyses/$analysisId/graph'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesAnalysisIdIndexRoute = AnalysesAnalysisIdIndexRouteImport.update({
+  id: '/analyses/$analysisId/',
+  path: '/analyses/$analysisId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesAnalysisIdStatisticsRoute =
+  AnalysesAnalysisIdStatisticsRouteImport.update({
+    id: '/analyses/$analysisId/statistics',
+    path: '/analyses/$analysisId/statistics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AnalysesAnalysisIdReviewsRoute =
+  AnalysesAnalysisIdReviewsRouteImport.update({
+    id: '/analyses/$analysisId/reviews',
+    path: '/analyses/$analysisId/reviews',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AnalysesAnalysisIdGraphRoute = AnalysesAnalysisIdGraphRouteImport.update({
+  id: '/analyses/$analysisId/graph',
+  path: '/analyses/$analysisId/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analyses/$analysisId/graph': typeof AnalysesAnalysisIdGraphRoute
+  '/analyses/$analysisId/reviews': typeof AnalysesAnalysisIdReviewsRoute
+  '/analyses/$analysisId/statistics': typeof AnalysesAnalysisIdStatisticsRoute
+  '/analyses/$analysisId': typeof AnalysesAnalysisIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analyses/$analysisId/graph': typeof AnalysesAnalysisIdGraphRoute
+  '/analyses/$analysisId/reviews': typeof AnalysesAnalysisIdReviewsRoute
+  '/analyses/$analysisId/statistics': typeof AnalysesAnalysisIdStatisticsRoute
+  '/analyses/$analysisId': typeof AnalysesAnalysisIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analyses/$analysisId/graph': typeof AnalysesAnalysisIdGraphRoute
+  '/analyses/$analysisId/reviews': typeof AnalysesAnalysisIdReviewsRoute
+  '/analyses/$analysisId/statistics': typeof AnalysesAnalysisIdStatisticsRoute
+  '/analyses/$analysisId/': typeof AnalysesAnalysisIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analyses/$analysisId/graph'
+    | '/analyses/$analysisId/reviews'
+    | '/analyses/$analysisId/statistics'
+    | '/analyses/$analysisId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/analyses/$analysisId/graph'
+    | '/analyses/$analysisId/reviews'
+    | '/analyses/$analysisId/statistics'
+    | '/analyses/$analysisId'
+  id:
+    | '__root__'
+    | '/'
+    | '/analyses/$analysisId/graph'
+    | '/analyses/$analysisId/reviews'
+    | '/analyses/$analysisId/statistics'
+    | '/analyses/$analysisId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalysesAnalysisIdGraphRoute: typeof AnalysesAnalysisIdGraphRoute
+  AnalysesAnalysisIdReviewsRoute: typeof AnalysesAnalysisIdReviewsRoute
+  AnalysesAnalysisIdStatisticsRoute: typeof AnalysesAnalysisIdStatisticsRoute
+  AnalysesAnalysisIdIndexRoute: typeof AnalysesAnalysisIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/$analysisId/': {
+      id: '/analyses/$analysisId/'
+      path: '/analyses/$analysisId'
+      fullPath: '/analyses/$analysisId'
+      preLoaderRoute: typeof AnalysesAnalysisIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$analysisId/statistics': {
+      id: '/analyses/$analysisId/statistics'
+      path: '/analyses/$analysisId/statistics'
+      fullPath: '/analyses/$analysisId/statistics'
+      preLoaderRoute: typeof AnalysesAnalysisIdStatisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$analysisId/reviews': {
+      id: '/analyses/$analysisId/reviews'
+      path: '/analyses/$analysisId/reviews'
+      fullPath: '/analyses/$analysisId/reviews'
+      preLoaderRoute: typeof AnalysesAnalysisIdReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$analysisId/graph': {
+      id: '/analyses/$analysisId/graph'
+      path: '/analyses/$analysisId/graph'
+      fullPath: '/analyses/$analysisId/graph'
+      preLoaderRoute: typeof AnalysesAnalysisIdGraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalysesAnalysisIdGraphRoute: AnalysesAnalysisIdGraphRoute,
+  AnalysesAnalysisIdReviewsRoute: AnalysesAnalysisIdReviewsRoute,
+  AnalysesAnalysisIdStatisticsRoute: AnalysesAnalysisIdStatisticsRoute,
+  AnalysesAnalysisIdIndexRoute: AnalysesAnalysisIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
