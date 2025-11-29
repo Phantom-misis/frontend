@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalysesAnalysisIdRouteRouteImport } from './routes/analyses/$analysisId/route'
 import { Route as AnalysesAnalysisIdIndexRouteImport } from './routes/analyses/$analysisId/index'
 import { Route as AnalysesAnalysisIdStatisticsRouteImport } from './routes/analyses/$analysisId/statistics'
 import { Route as AnalysesAnalysisIdReviewsRouteImport } from './routes/analyses/$analysisId/reviews'
@@ -20,35 +21,41 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AnalysesAnalysisIdIndexRoute = AnalysesAnalysisIdIndexRouteImport.update({
-  id: '/analyses/$analysisId/',
-  path: '/analyses/$analysisId/',
+const AnalysesAnalysisIdRouteRoute = AnalysesAnalysisIdRouteRouteImport.update({
+  id: '/analyses/$analysisId',
+  path: '/analyses/$analysisId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesAnalysisIdIndexRoute = AnalysesAnalysisIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AnalysesAnalysisIdRouteRoute,
 } as any)
 const AnalysesAnalysisIdStatisticsRoute =
   AnalysesAnalysisIdStatisticsRouteImport.update({
-    id: '/analyses/$analysisId/statistics',
-    path: '/analyses/$analysisId/statistics',
-    getParentRoute: () => rootRouteImport,
+    id: '/statistics',
+    path: '/statistics',
+    getParentRoute: () => AnalysesAnalysisIdRouteRoute,
   } as any)
 const AnalysesAnalysisIdReviewsRoute =
   AnalysesAnalysisIdReviewsRouteImport.update({
-    id: '/analyses/$analysisId/reviews',
-    path: '/analyses/$analysisId/reviews',
-    getParentRoute: () => rootRouteImport,
+    id: '/reviews',
+    path: '/reviews',
+    getParentRoute: () => AnalysesAnalysisIdRouteRoute,
   } as any)
 const AnalysesAnalysisIdGraphRoute = AnalysesAnalysisIdGraphRouteImport.update({
-  id: '/analyses/$analysisId/graph',
-  path: '/analyses/$analysisId/graph',
-  getParentRoute: () => rootRouteImport,
+  id: '/graph',
+  path: '/graph',
+  getParentRoute: () => AnalysesAnalysisIdRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analyses/$analysisId': typeof AnalysesAnalysisIdRouteRouteWithChildren
   '/analyses/$analysisId/graph': typeof AnalysesAnalysisIdGraphRoute
   '/analyses/$analysisId/reviews': typeof AnalysesAnalysisIdReviewsRoute
   '/analyses/$analysisId/statistics': typeof AnalysesAnalysisIdStatisticsRoute
-  '/analyses/$analysisId': typeof AnalysesAnalysisIdIndexRoute
+  '/analyses/$analysisId/': typeof AnalysesAnalysisIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analyses/$analysisId': typeof AnalysesAnalysisIdRouteRouteWithChildren
   '/analyses/$analysisId/graph': typeof AnalysesAnalysisIdGraphRoute
   '/analyses/$analysisId/reviews': typeof AnalysesAnalysisIdReviewsRoute
   '/analyses/$analysisId/statistics': typeof AnalysesAnalysisIdStatisticsRoute
@@ -69,10 +77,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/analyses/$analysisId'
     | '/analyses/$analysisId/graph'
     | '/analyses/$analysisId/reviews'
     | '/analyses/$analysisId/statistics'
-    | '/analyses/$analysisId'
+    | '/analyses/$analysisId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -83,6 +92,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/analyses/$analysisId'
     | '/analyses/$analysisId/graph'
     | '/analyses/$analysisId/reviews'
     | '/analyses/$analysisId/statistics'
@@ -91,10 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AnalysesAnalysisIdGraphRoute: typeof AnalysesAnalysisIdGraphRoute
-  AnalysesAnalysisIdReviewsRoute: typeof AnalysesAnalysisIdReviewsRoute
-  AnalysesAnalysisIdStatisticsRoute: typeof AnalysesAnalysisIdStatisticsRoute
-  AnalysesAnalysisIdIndexRoute: typeof AnalysesAnalysisIdIndexRoute
+  AnalysesAnalysisIdRouteRoute: typeof AnalysesAnalysisIdRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -106,43 +113,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/analyses/$analysisId/': {
-      id: '/analyses/$analysisId/'
+    '/analyses/$analysisId': {
+      id: '/analyses/$analysisId'
       path: '/analyses/$analysisId'
       fullPath: '/analyses/$analysisId'
-      preLoaderRoute: typeof AnalysesAnalysisIdIndexRouteImport
+      preLoaderRoute: typeof AnalysesAnalysisIdRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$analysisId/': {
+      id: '/analyses/$analysisId/'
+      path: '/'
+      fullPath: '/analyses/$analysisId/'
+      preLoaderRoute: typeof AnalysesAnalysisIdIndexRouteImport
+      parentRoute: typeof AnalysesAnalysisIdRouteRoute
     }
     '/analyses/$analysisId/statistics': {
       id: '/analyses/$analysisId/statistics'
-      path: '/analyses/$analysisId/statistics'
+      path: '/statistics'
       fullPath: '/analyses/$analysisId/statistics'
       preLoaderRoute: typeof AnalysesAnalysisIdStatisticsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AnalysesAnalysisIdRouteRoute
     }
     '/analyses/$analysisId/reviews': {
       id: '/analyses/$analysisId/reviews'
-      path: '/analyses/$analysisId/reviews'
+      path: '/reviews'
       fullPath: '/analyses/$analysisId/reviews'
       preLoaderRoute: typeof AnalysesAnalysisIdReviewsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AnalysesAnalysisIdRouteRoute
     }
     '/analyses/$analysisId/graph': {
       id: '/analyses/$analysisId/graph'
-      path: '/analyses/$analysisId/graph'
+      path: '/graph'
       fullPath: '/analyses/$analysisId/graph'
       preLoaderRoute: typeof AnalysesAnalysisIdGraphRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AnalysesAnalysisIdRouteRoute
     }
   }
 }
 
+interface AnalysesAnalysisIdRouteRouteChildren {
+  AnalysesAnalysisIdGraphRoute: typeof AnalysesAnalysisIdGraphRoute
+  AnalysesAnalysisIdReviewsRoute: typeof AnalysesAnalysisIdReviewsRoute
+  AnalysesAnalysisIdStatisticsRoute: typeof AnalysesAnalysisIdStatisticsRoute
+  AnalysesAnalysisIdIndexRoute: typeof AnalysesAnalysisIdIndexRoute
+}
+
+const AnalysesAnalysisIdRouteRouteChildren: AnalysesAnalysisIdRouteRouteChildren =
+  {
+    AnalysesAnalysisIdGraphRoute: AnalysesAnalysisIdGraphRoute,
+    AnalysesAnalysisIdReviewsRoute: AnalysesAnalysisIdReviewsRoute,
+    AnalysesAnalysisIdStatisticsRoute: AnalysesAnalysisIdStatisticsRoute,
+    AnalysesAnalysisIdIndexRoute: AnalysesAnalysisIdIndexRoute,
+  }
+
+const AnalysesAnalysisIdRouteRouteWithChildren =
+  AnalysesAnalysisIdRouteRoute._addFileChildren(
+    AnalysesAnalysisIdRouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AnalysesAnalysisIdGraphRoute: AnalysesAnalysisIdGraphRoute,
-  AnalysesAnalysisIdReviewsRoute: AnalysesAnalysisIdReviewsRoute,
-  AnalysesAnalysisIdStatisticsRoute: AnalysesAnalysisIdStatisticsRoute,
-  AnalysesAnalysisIdIndexRoute: AnalysesAnalysisIdIndexRoute,
+  AnalysesAnalysisIdRouteRoute: AnalysesAnalysisIdRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

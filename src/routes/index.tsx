@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
 
 function App() {
   return (
-    <div className="w-full max-w-7xl px-6 flex flex-col gap-6">
+    <div className="w-full max-w-7xl flex flex-col gap-6 px-4">
       <div className="flex gap-4 justify-between items-center flex-wrap">
         <h1 className="text-xl font-bold">Мои файлы</h1>
         <AnalysesCreate />

@@ -17,7 +17,7 @@ export const useAnalyses = () => {
       if (!data) return false
 
       return data.some((analysis) => analysis.status === "pending")
-        ? 1000
+        ? 5000
         : false
     }
   })

@@ -4,16 +4,21 @@ import {
   NavbarBrand,
   NavbarContent,
   NavbarItem,
-  Link as HeroLink,
-} from '@heroui/react'
-import { Link } from '@tanstack/react-router'
-import GitHub from './github'
-import { settings } from '@/shared/config/env'
-import { Home } from 'lucide-react'
+  Link as HeroLink
+} from "@heroui/react"
+import { Link } from "@tanstack/react-router"
+import GitHub from "./github"
+import { settings } from "@/shared/config/env"
+import { Home } from "lucide-react"
 
 export default function Header() {
   return (
-    <Navbar shouldHideOnScroll isBordered maxWidth="xl">
+    <Navbar
+      shouldHideOnScroll
+      isBordered
+      maxWidth="xl"
+      classNames={{ wrapper: "px-4" }}
+    >
       <NavbarBrand>
         <Link to="/" className="font-bold text-inherit text-lg tracking-tight">
           Hack & Change
@@ -24,7 +29,7 @@ export default function Header() {
           <Link
             to="/"
             className="py-2 px-4 rounded-medium hover:bg-default-100 text-medium font-medium text-default-500 hover:text-foreground transition-colors duration-250 flex gap-2 items-center"
-            activeProps={{ className: 'text-foreground' }}
+            activeProps={{ className: "text-foreground" }}
           >
             <Home className="h-5 w-5" />
             Мои файлы

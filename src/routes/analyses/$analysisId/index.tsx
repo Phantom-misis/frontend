@@ -1,12 +1,19 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { AnalysesOverview } from "@/widgets/analyses/overview"
+import { createFileRoute } from "@tanstack/react-router"
 
-export const Route = createFileRoute('/analyses/$analysisId/')({
-  component: RouteComponent,
-  parseParams: (params) => ({
-    analysisId: Number(params.analysisId),
-  }),
+export const Route = createFileRoute("/analyses/$analysisId/")({
+  component: AnalysisDashboard
 })
 
-function RouteComponent() {
-  return <div>Hello "/analysis/$analysisId/"!</div>
+function AnalysisDashboard() {
+  const { analysisId } = Route.useParams()
+
+  return (
+    <div className="flex flex-col gap-8 w-full max-w-7xl">
+      {/* Action Section */}
+      <section className="flex flex-col gap-4">
+        <AnalysesOverview analysisId={analysisId} />
+      </section>
+    </div>
+  )
 }

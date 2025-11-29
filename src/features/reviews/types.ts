@@ -11,6 +11,7 @@ export type Sentiment = Enum<typeof Sentiment>
 export type Review = {
   id: number
   analysis_id: number
+  source_id: number
   text: string
   sentiment: Sentiment
   confidence: number
