@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react"
 import ReactECharts from "echarts-for-react"
 import { Card, CardBody, CardHeader, Select, SelectItem } from "@heroui/react"
-import type { SharedSelection } from "@heroui/system"
-import { useReviews, Sentiment } from "@/features/reviews"
 import Skeleton from "./skeleton"
 import Error from "./error"
+import type { SharedSelection } from "@heroui/system"
+import { Sentiment, useReviews } from "@/features/reviews"
 
 interface StatisticsProps {
   analysisId: number

@@ -1,6 +1,7 @@
 import { Card, CardBody, CardHeader, Chip } from "@heroui/react"
 import { Angry, Meh, Smile } from "lucide-react"
-import { generateClusterColor, type Cluster } from "@/features/clusters"
+import type {Cluster} from "@/features/clusters";
+import {  generateClusterColor } from "@/features/clusters"
 import { Sentiment } from "@/features/reviews"
 
 interface ClusterItemProps {

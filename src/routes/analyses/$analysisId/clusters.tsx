@@ -1,6 +1,6 @@
+import { createFileRoute } from "@tanstack/react-router"
 import { ReviewsClusters } from "@/widgets/reviews/clusters"
 import { ClustersList } from "@/widgets/clusters/list"
-import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/analyses/$analysisId/clusters")({
   component: RouteComponent

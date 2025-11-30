@@ -1,9 +1,10 @@
 import { useMemo } from "react"
 import ReactECharts from "echarts-for-react"
 import { Card, CardBody } from "@heroui/react"
-import { Sentiment, useReviews, type Review } from "@/features/reviews"
 import Skeleton from "./skeleton"
 import Error from "./error"
+import type {Review} from "@/features/reviews";
+import {  Sentiment, useReviews } from "@/features/reviews"
 import { generateClusterColor } from "@/features/clusters"
 
 interface ClustersProps {
@@ -22,7 +23,7 @@ export default function Clusters({ analysisId }: ClustersProps) {
   const option = useMemo(() => {
     if (!reviews) return {}
 
-    const clusters = new Map<number, Review[]>()
+    const clusters = new Map<number, Array<Review>>()
 
     reviews.forEach((review) => {
       if (review.coords) {

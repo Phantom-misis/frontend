@@ -1,4 +1,4 @@
-import { Card, CardBody, Button } from "@heroui/react"
+import { Button, Card, CardBody } from "@heroui/react"
 import { AlertCircle, RotateCcw } from "lucide-react"
 
 interface ErrorProps {

@@ -11,7 +11,8 @@ import { useMemo, useState } from "react"
 import Error from "./error"
 import ClusterItem from "./item"
 import Skeleton from "./skeleton"
-import { useClusters, type Cluster } from "@/features/clusters"
+import type {Cluster} from "@/features/clusters";
+import {  useClusters } from "@/features/clusters"
 import { Sentiment, useReviews } from "@/features/reviews"
 
 interface ClustersListProps {
