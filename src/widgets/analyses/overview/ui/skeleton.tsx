@@ -25,13 +25,6 @@ export default function Skeleton() {
           </div>
         ))}
       </div>
-
-      <div className="rounded-large border border-default-200 p-6 bg-content1">
-        <div className="space-y-4">
-          <HeroSkeleton className="h-6 w-48 rounded-lg" />
-          <HeroSkeleton className="h-[300px] w-full rounded-lg" />
-        </div>
-      </div>
     </div>
   )
 }
